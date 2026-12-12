@@ -153,8 +153,9 @@ const COOLDOWN_MS = 10 * 60 * 1000; // 10分钟冷却时间
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { password: string } }
+  { params: paramsPromise }: { params: Promise<{ password: string }> }
 ) {
+  const params = await paramsPromise;
   console.log(request.url);
 
   const cronPassword = process.env.CRON_PASSWORD || 'mtvpls';
